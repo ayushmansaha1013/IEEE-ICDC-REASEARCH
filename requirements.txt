@@ -1,0 +1,17 @@
+numpy>=1.26,<2.2
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+pyarrow>=16.0
+PyYAML>=6.0
+openml>=0.15
+ucimlrepo>=0.0.7
+lightgbm>=4.5
+xgboost>=2.1
+catboost>=1.2
+torch>=2.4
+tabm>=0.0.3
+tabpfn>=2.0
+tabicl>=0.1
+mapie>=1.0
+matplotlib>=3.9
