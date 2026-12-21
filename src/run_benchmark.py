@@ -128,9 +128,22 @@ def main() -> None:
                     f"{split}__{mech}_{m_rate:.2f}_{sigma:.2f}": get_eval_df(split, mech, m_rate, sigma)
                     for split, mech, m_rate, sigma, _ in pending
                 }
-                preds = fit_predict_many_classical(
-                    model, X_tr_raw, y_tr, X_va_raw, y_va, eval_sets, n_classes, seed=seed
-                )
+                if model in {"lr", "lgbm", "xgb", "catboost"}:
+                    preds = fit_predict_many_classical(
+                        model, X_tr_raw, y_tr, X_va_raw, y_va, eval_sets, n_classes, seed=seed
+                    )
+                elif model == "tabm":
+                    from models.neural_tabm import fit_predict_many_tabm
+                    preds = fit_predict_many_tabm(
+                        X_tr_raw, y_tr, X_va_raw, y_va, eval_sets, n_classes, seed=seed
+                    )
+                elif model in {"tabpfn", "tabicl"}:
+                    from models.tfm_wrappers import fit_predict_many_tfm
+                    preds = fit_predict_many_tfm(
+                        model, X_tr_raw, y_tr, eval_sets, n_classes, seed=seed
+                    )
+                else:
+                    raise ValueError(f"Unknown model: {model!r}")
 
                 for split, mech, m_rate, sigma, fp in pending:
                     key = f"{split}__{mech}_{m_rate:.2f}_{sigma:.2f}"
