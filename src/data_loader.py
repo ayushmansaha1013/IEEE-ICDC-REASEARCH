@@ -55,6 +55,7 @@ def load_openml_dataset(dataset_id: int) -> Tuple[pd.DataFrame, np.ndarray, str]
     X, y, _, _ = ds.get_data(target=ds.default_target_attribute, dataset_format="dataframe")
     assert isinstance(X, pd.DataFrame) and y is not None
     y_enc = np.asarray(LabelEncoder().fit_transform(y.astype(str)), dtype=int)
+    X = X.dropna(axis=1, how="all")
     X.columns = pd.Index(_sanitize_columns(X.columns))
     return X.reset_index(drop=True), y_enc, str(ds.name)
 
